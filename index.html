@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b3f">
+  <title>AI-RESLIS | Real Estate Intelligence</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f8;
+      color: #203040;
+    }
+    header {
+      background: #102b3f;
+      color: white;
+      padding: 22px 7%;
+    }
+    header h1 { margin: 0; font-size: 27px; }
+    header p { margin-bottom: 0; color: #cbd9e2; }
+    nav {
+      background: white;
+      padding: 14px 7%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    nav a { color: #174d68; text-decoration: none; font-weight: bold; }
+    main { max-width: 1100px; margin: 30px auto; padding: 0 18px; }
+    .welcome {
+      background: #174d68;
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+    }
+    .welcome h2 { margin-top: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 9px #0000000d;
+    }
+    .card h3 { color: #174d68; }
+    button {
+      background: #d6a843;
+      border: 0;
+      padding: 11px 17px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 14px;
+      border: 1px solid #ccd5dc;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #637381;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI-RESLIS</h1>
+    <p>AI Real Estate Sales & Land Intelligence System</p>
+  </header>
+
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#properties">Properties</a>
+    <a href="#valuation">Valuation</a>
+    <a href="#assistant">AI Assistant</a>
+  </nav>
+
+  <main>
+    <section class="welcome" id="dashboard">
+      <h2>Welcome to AI-RESLIS</h2>
+      <p>Your intelligent platform for property, land and real estate information in Ethiopia.</p>
+      <p>Building a smarter real estate industry.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Property Marketplace</h3>
+        <p>Explore residential, commercial and land listings.</p>
+        <button onclick="showMessage('Property marketplace is being developed.')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Property Valuation</h3>
+        <p>Estimate property value using area and unit price.</p>
+        <button onclick="document.getElementById('valuation').scrollIntoView()">Calculate</button>
+      </div>
+      <div class="card">
+        <h3>Land Intelligence</h3>
+        <p>Organize parcel information, boundaries and land-use data.</p>
+        <button onclick="showMessage('Land intelligence module is coming soon.')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>AI Assistant</h3>
+        <p>Ask real estate questions in English or Amharic.</p>
+        <button onclick="document.getElementById('assistant').scrollIntoView()">Ask AI</button>
+      </div>
+    </section>
+
+    <section class="card" id="properties" style="margin-top:22px">
+      <h2>Property Search</h2>
+      <input id="city" placeholder="Enter city (e.g. Addis Ababa, Woldia)">
+      <select id="type">
+        <option>Residential</option>
+        <option>Commercial</option>
+        <option>Land</option>
+        <option>Office</option>
+      </select>
+      <button onclick="showMessage('Property search module will be connected to the database.')">Search Properties</button>
+    </section>
+
+    <section class="card" id="valuation" style="margin-top:22px">
+      <h2>Property Valuation Calculator</h2>
+      <label>Property area (m²)</label>
+      <input type="number" id="area" placeholder="Enter area">
+      <label>Estimated unit price (ETB/m²)</label>
+      <input type="number" id="price" placeholder="Enter unit price">
+      <button onclick="calculateValue()">Calculate Value</button>
+      <h3 id="result">Estimated value: —</h3>
+      <small>This is a simple indicative calculation, not a professional valuation report.</small>
+    </section>
+
+    <section class="card" id="assistant" style="margin-top:22px">
+      <h2>AI Real Estate Assistant</h2>
+      <p>Ask a question in English or Amharic.</p>
+      <input id="question" placeholder="Ask about real estate...">
+      <button onclick="askAssistant()">Send Question</button>
+      <p id="answer">Your assistant interface is ready for AI integration.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 AI-RESLIS | Ethiopia Real Estate Intelligence</footer>
+
+  <script>
+    function showMessage(message) {
+      alert(message);
+    }
+
+    function calculateValue() {
+      const area = Number(document.getElementById('area').value);
+      const price = Number(document.getElementById('price').value);
+      if (area <= 0 || price <= 0) {
+        alert('Please enter a valid area and unit price.');
+        return;
+      }
+      const total = area * price;
+      document.getElementById('result').textContent =
+        'Estimated value: ETB ' + total.toLocaleString('en-US');
+    }
+
+    function askAssistant() {
+      const question = document.getElementById('question').value.trim();
+      document.getElementById('answer').textContent = question
+        ? 'Thank you. AI integration is the next development step. Your question: ' + question
+        : 'Please enter a question.';
+    }
+  </script>
+</body>
+</html>
